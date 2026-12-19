@@ -1,79 +1,81 @@
-# Vibe Analytics: Dari Data Mentah ke Keputusan dengan AI Agent
+# Kopi Kawi — Studi Kasus Rapat Rencana 2027 (Persona Operasional)
 
-Materi workshop **BNCC TechSpire 2026** (19 Des 2026) · Jonathan Evan — BlockDev Leads Surabaya
+> **Vibe Analytics · BNCC TechSpire 2026**  
+> Analisis data penjualan jaringan kedai kopi fiktif **Kopi Kawi** (Malang, 1 Jan – 30 Nov 2026) untuk menyusun jadwal rapat rencana 2027 dan *team bonding* berbasis angka.
 
-> **Chatbot menjawab, agent mengerjakan — tapi kamu tetap yang bertanggung jawab atas hasilnya.**
+## Ringkasan Proyek
 
-Kamu akan memakai AI agent untuk mengolah data penjualan **Kopi Kawi** (jaringan kedai kopi fiktif di Malang, Jan–Nov 2026): membersihkan data, menghitung KPI, membuat dashboard, lalu menceritakan insight-nya.
+- **Persona dipilih:** **Operasional** — fokus pada jam & hari tersibuk serta perbandingan beban cabang secara adil per bulan aktif.
+- **Dashboard utama:** [`dashboard/dashboard-operasional.html`](dashboard/dashboard-operasional.html)  
+  Buka langsung dengan *double-click* di browser (**100% offline**, tanpa server).
+- **Usulan keputusan:** Menyelenggarakan **Rapat Rencana 2027 & Bonding Tim** di **Kopi Kawi Kayutangan** pada hari **Selasa pukul 10:00–14:00** (slot paling lengang sebelum *rush* sore).
 
-## Mulai
+## Isi Dashboard
 
-1. **Unduh repo ini**: tombol hijau **Code → Download ZIP**, lalu ekstrak.
-2. **Buka terminal di folder hasil ekstrak**
-   - Pastikan folder yang dibuka langsung berisi `README.md` dan folder `data`. Di Windows, hasil ekstrak sering berupa folder di dalam folder; masuk ke folder yang paling dalam.
-   - Windows: buka folder di File Explorer → klik kanan area kosong → **Open in Terminal**. Kalau tidak ada (Windows 10): **Shift + klik kanan → Open PowerShell window here**
-   - macOS: klik kanan folder di Finder → **Services → New Terminal at Folder**
-   - Linux: klik kanan di folder → **Open in Terminal**
-3. **Jalankan agent**: ketik `agy` lalu Enter. Prompt siap salin ada di [`prompts/kartu-prompt.md`](prompts/kartu-prompt.md).
+Memenuhi brief **3 KPI card, 2 grafik, 1 tabel, 1 filter** dengan tema *editorial ledger* kafe Malang, animasi pembuka pintu kayu kafe, dan latar cahaya pagi:
 
-Hands-on tidak butuh Python atau Node.js — cukup agent dan browser.
+- **1 Filter Cabang:** strip tab horizontal (`Semua (5)`, `Dinoyo`, `Soekarno Hatta`, `Kayutangan`, `Sawojajar`, `Araya`) — baris tabel juga bisa diklik untuk memfilter.
+- **3 KPI Utama:** Total Transaksi Unik (+ `tx/bln aktif` & `tx/bln/kursi`), Jam Tersibuk, dan Hari Tersibuk (+ hari paling sepi).
+- **2 Grafik (Chart.js offline):**
+  1. **Distribusi Transaksi per Jam (07:00–22:00)** dengan label angka di atas batang dan penanda garis `Rapat 10:00`.
+  2. **Distribusi Transaksi per Hari (Senin–Minggu)** dengan *highlight* hari tersibuk dan hari paling sepi (`Selasa`).
+- **1 Tabel:** Perbandingan operasional 5 cabang dengan **micro-bar** pada kolom **Tx / Bln Aktif** agar perbandingan adil terhadap cabang baru (**Araya** buka 6 Jun 2026).
 
-## Pilih jalur
+## Validasi KPI Resmi
 
-| Jalur | Untuk siapa | Cara |
-|---|---|---|
-| **A. Antigravity CLI (`agy`)** — utama | Login Gmail pribadi, usia 18+ | Jalankan `agy` di folder repo. Skill terbaca otomatis dari `.agents/skills/` (cek: `/skills`) |
-| **B. Claude web (gratis)** — cadangan | Antigravity error / kuota habis | Unggah kedua ZIP di `skills-zip/` lewat menu **Plugins**, lalu unggah `checkpoints/clean_data.csv` di chat. Langkah lengkap: bagian *Jalur cadangan* di [`prompts/kartu-prompt.md`](prompts/kartu-prompt.md) |
-| **C. GitHub Copilot (VS Code, agent mode)** | Usia di bawah 18, atau sudah terbiasa VS Code | Buka folder repo di VS Code; Skill terbaca dari `.github/skills/` |
-| **D. Tanpa AI** | Semua jalur gagal | Buka `dashboard/contoh-owner.html` di text editor, ubah blok `CONFIG`, buka di browser |
+Angka dihitung dari `checkpoints/clean_data.csv` (4.154 baris item · 2.295 transaksi unik) dan dicocokkan dengan [`checkpoints/metrics.md`](checkpoints/metrics.md) sesuai definisi skill `kpi-validator`.
 
-⚠️ **Kuota Antigravity gratis sangat terbatas (mingguan).** Simpan untuk Sesi 6. Cek sisa kuota: `agy usage`.
+| KPI | Nilai Resmi (Jan–Nov 2026) |
+|---|---:|
+| Pendapatan | Rp 100.825.000 |
+| Transaksi unik | 2.295 (4.154 baris item) |
+| AOV | Rp 43.932 (2,12 item/tx) |
+| Laba kotor / Margin | Rp 66.871.000 (66,3%) |
+| Jam tersibuk (agregat) | 19:00 (241), 20:00 (224), 17:00 (178) |
+| Hari tersibuk (agregat) | Sabtu (354), Senin (348), Minggu (346) |
+| Hari tersepi (agregat) | Selasa (276) · Jam 22:00 hanya 7 tx |
 
-## Isi folder
+### Perbandingan Cabang (Adil per Bulan Aktif)
 
-| Path | Isi |
+| Cabang | Tipe (Kursi) | Bln Aktif | Total Tx | Tx / Bln Aktif | Tx / Bln / Kursi | Jam Tersibuk | Hari Tersibuk | Hari Tersepi |
+|---|---|---:|---:|---:|---:|---|---|---|
+| **Dinoyo** | Kampus (40) | 11 | 677 | **61,5** | 1,54 | 19:00 (71) | Senin (106) | Selasa (86) |
+| **Soekarno Hatta** | Kampus (36) | 11 | 568 | **51,6** | 1,43 | 20:00 (78) | Senin (102) | Selasa (64) |
+| **Kayutangan** | Wisata (30) | 11 | 467 | 42,5 | 1,42 | 19:00 (49) | Minggu (109) | **Selasa (37)** |
+| **Araya** | Perumahan (28) | **6** | 254 | **42,3** | 1,51 | 10:00 (23) | Kamis (48) | — |
+| **Sawojajar** | Perumahan (24) | 11 | 329 | 29,9 | 1,25 | 08:00 (44) | Minggu (64) | Selasa (35) |
+
+## Usulan Keputusan (What → So What → Now What)
+
+| Bagian | Isi |
 |---|---|
-| `data/` | Data **mentah & kotor**: `transaksi.csv`, `produk.csv`, `cabang.csv`, dan `kopi.db` (SQLite, isi sama) |
-| `checkpoints/clean_data.csv` | Data bersih hasil Sesi 4 (`clean_data.js` = versi yang dibaca dashboard) |
-| `checkpoints/metrics.md` | KPI resmi hasil Sesi 5 |
-| `.agents/skills/` | Skill **`kpi-validator`** (definisi KPI + sanity check) dan **`dashboard-builder`** (template dashboard) |
-| `.github/skills/`, `.claude/skills/` | Salinan identik Skill untuk Copilot dan Claude Code |
-| `skills-zip/` | Skill dalam bentuk ZIP untuk diunggah ke Claude web |
-| `dashboard/` | Tempat dashboard buatanmu (+ `contoh-owner.html`) |
-| `studi-kasus.pdf` | Studi kasus hands-on Sesi 6: Rapat Rencana 2027 Kopi Kawi |
-| `prompts/kartu-prompt.md` | Prompt siap salin per sesi |
-| `bonus/mcp-sqlite.md` | Bonus di rumah: agent bertanya langsung ke database lewat MCP |
-| `scripts/sync_skills.py` | Menyalin Skill ke semua folder agent (untuk pengelola) |
-| `vendor/` | Chart.js 4.4.7 (MIT) agar dashboard jalan offline |
+| **What** | Di **Kayutangan**, hari **Selasa** paling sepi selama Jan–Nov 2026 (**37 tx**, hampir 3× lebih rendah dari Minggu **109 tx** dan Sabtu **93 tx**). Slot **09:00–12:00 hari Selasa** hanya **8 transaksi** (~0,7 tx/bln), dan jam **14:00** hanya **15 transaksi**. |
+| **So What** | Secara agregat di 5 cabang, **Selasa juga hari tersepi (276 tx)** sementara puncak kunjungan ada di sore–malam (**19:00 = 241 tx**, **20:00 = 224 tx**, **17:00 = 178 tx**). Menggelar rapat pagi–siang di Selasa menjaga layanan *peak hour* tetap optimal. |
+| **Now What** | Tetapkan **Rapat Rencana 2027 & Bonding Tim** di **Kopi Kawi Kayutangan** pada hari **Selasa pukul 10:00–12:00**, dilanjutkan **makan siang & bonding pukul 12:00–14:00**. Barista piket tetap melayani pelanggan, dan seluruh tim selesai sebelum *rush* sore **15:00**. |
 
-## Kamus data
+### Slip Agenda Rapat 2027
 
-**`transaksi.csv`** — 1 baris = 1 produk dalam 1 transaksi (1 transaksi bisa beberapa baris)
+- **09:45 – 10:00** · Persiapan ruang & kopi pembuka
+- **10:00 – 12:00** · **Rapat Rencana 2027** — evaluasi 5 cabang & target
+- **12:00 – 14:00** · **Makan Siang & Bonding Tim** — jam 14:00 hanya 15 tx
+- **15:00 +** · Operasional penuh menghadapi shift sore–malam
 
-| Kolom | Isi |
+## Catatan Cakupan & Keterbatasan Data
+
+- Data mencakup **1 Januari – 30 November 2026** (**data Desember 2026 belum tersedia**).
+- Data berupa **sampel kecil** untuk membaca pola antar jam, hari, dan cabang — bukan untuk menghitung jumlah staf absolut.
+- Terdapat **25 transaksi tanpa catatan `jam`** (**8 di Kayutangan**) sehingga tidak masuk grafik per jam.
+- **Hal di luar data yang perlu dikonfirmasi sebelum hari H:** kenyamanan ruang 30 kursi Kayutangan untuk seluruh tim dan pola kunjungan bulan Desember.
+- Validasi angka dilakukan via PowerShell langsung pada `checkpoints/clean_data.csv` dan dicocokkan dengan `checkpoints/metrics.md` (Python tidak tersedia di PATH lokal saat pengerjaan).
+
+## Struktur Folder Utama
+
+| Path | Keterangan |
 |---|---|
-| `id_transaksi` | ID struk, mis. `TRX000123` |
-| `tanggal` | ⚠️ format campur: `2026-03-15`, `15/03/2026` (hari/bulan), `15 Mar 2026` |
-| `jam` | `HH:MM` (ada yang kosong) |
-| `cabang` | nama cabang (bandingkan dengan `cabang.csv`) |
-| `id_produk` | relasi ke `produk.csv` |
-| `qty` | jumlah (ada yang kosong) |
-| `metode_bayar` | QRIS / Tunai / Debit / Aplikasi (ada yang kosong) |
-| `kanal` | Dine-in / Takeaway / GoFood / GrabFood |
-
-⚠️ Ini data mentah dari kasir (POS), **belum dibersihkan**. Periksa dulu sebelum menghitung.
-
-**`produk.csv`**: `id_produk, nama_produk, kategori (Kopi/Non-Kopi/Makanan), harga, hpp` (harga pokok per item)
-**`cabang.csv`**: `id_cabang, nama_cabang, area, tipe_lokasi (Kampus/Wisata/Perumahan), tanggal_buka, kapasitas_kursi`
-
-## Keamanan data
-
-Data di repo ini **sintetis** (dibuat program, bukan data asli) — aman diunggah ke tool AI mana pun. Untuk data sungguhan: matikan setelan training di tool gratis, jangan unggah data pribadi/rahasia ke tool yang tidak disetujui kantor, dan cukup kirim skema + sampel atau biarkan agent menghitung secara lokal sehingga model hanya melihat agregat (UU PDP No. 27/2022).
-
-## Untuk pengelola repo
-
-Edit Skill hanya di `.agents/skills/`, lalu salin ke folder agent lain dan `skills-zip/`:
-
-```bash
-python3 scripts/sync_skills.py     # .agents/skills → .github/skills, .claude/skills, skills-zip/
-```
+| `dashboard/dashboard-operasional.html` | Dashboard final persona **Operasional** (siap dibuka offline) |
+| `checkpoints/clean_data.csv` | Data penjualan bersih Jan–Nov 2026 |
+| `checkpoints/clean_data.js` | Versi JS dari `clean_data.csv` agar dashboard bebas CORS |
+| `checkpoints/metrics.md` | Referensi KPI resmi Kopi Kawi |
+| `studi-kasus.pdf` | Dokumen soal studi kasus *Rapat Rencana 2027 Kopi Kawi* |
+| `vendor/chart.umd.min.js` | Chart.js 4.4.7 lokal (offline) |
+| `.agents/skills/` | Skill `kpi-validator` & `dashboard-builder` |
